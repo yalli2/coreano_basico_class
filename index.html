@@ -70,6 +70,13 @@
   .speeds button.on{border-color:var(--accent);color:var(--accent);background:#FFF3EB}
   .tog{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);cursor:pointer;user-select:none}
   .tog input{accent-color:var(--accent);width:16px;height:16px}
+  .gosite{display:flex;align-items:center;gap:12px;margin-top:14px;padding:13px 16px;border-radius:12px;text-decoration:none;color:#fff;background:linear-gradient(100deg,#2F6FED,#8A4FD8);box-shadow:0 6px 18px rgba(47,111,237,.25);transition:transform .15s,box-shadow .15s}
+  .gosite:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(47,111,237,.32)}
+  .gosite .gi{font-size:24px;flex:none}
+  .gosite .gt{flex:1;min-width:0}
+  .gosite b{display:block;font-size:16px}
+  .gosite small{display:block;font-size:13px;opacity:.9}
+  .gosite .ga{flex:none;font-size:20px;font-weight:800}
   .lp{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub)}
   .lp .bar{flex:1;height:6px;background:#EDF0F5;border-radius:99px;overflow:hidden}
   .lp .bar span{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
@@ -162,6 +169,7 @@
       <div class="meta"><span class="chip" id="chip">Lección 1</span><span id="dur"></span><span id="stat"></span></div>
       <h1 id="title">Coreano Básico</h1>
       <p class="es ko" id="es"></p>
+      <a class="gosite" id="goSite" href="#" target="_blank" rel="noopener"><span class="gi">📘</span><span class="gt"><b>Ir al sitio de esta lección</b><small id="goSub"></small></span><span class="ga">↗</span></a>
       <div class="lp"><span>Progreso de esta clase</span><div class="bar"><span id="lpBar"></span></div><b id="lpPct">0%</b></div>
       <div class="ctrl">
         <button class="btn" id="prev">◀ Anterior</button>
@@ -295,6 +303,8 @@ function go(n, play) {
   $('#dur').textContent = '· ' + fmt(x.d);
   $('#title').textContent = x.t; $('#es').textContent = x.es;
   $('#prev').disabled = n === 1;
+  $('#goSite').href = 'https://yalli2.github.io/coreano_basico/leccion.html?n=' + n;
+  $('#goSub').textContent = 'Lección ' + n + ' · escuchar, hablar, leer y escribir';
   $('#next').disabled = n === N;
   $('#next').textContent = n === N ? 'Última clase' : 'Siguiente ▶';
   updLecture();
